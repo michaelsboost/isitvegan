@@ -39,6 +39,7 @@ if [[ "${PREFIX:-}" == /data/data/com.termux/files/usr* ]]; then
   npm run build
   mkdir -p "$project_dir/dist"
   rsync -a --delete "$build_dir/dist/" "$project_dir/dist/"
+  cp "$build_dir/sw.js" "$project_dir/sw.js"
 else
   install_deps
   npm run build

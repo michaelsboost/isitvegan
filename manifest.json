@@ -4,8 +4,8 @@
   "display": "standalone",
   "start_url": "./index.html",
   "lang": "en-US",
-  "name": "isitvegan",
-  "short_name": "isitvegan",
+  "name": "is it vegan?",
+  "short_name": "is it vegan?",
   "description": "Client-side vegan product intelligence with optional reviewed evidence registry.",
   "icons": [
     {
