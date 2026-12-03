@@ -1,0 +1,24 @@
+<!-- Application shell: Tailwind configuration, persistent navigation and independently rendered dialogs. -->
+<script>
+  // Keep Tailwind utilities without replacing the application’s base styles.
+  if (window.tailwind) {
+    tailwind.config = { corePlugins: { preflight: false } };
+  }
+</script>
+<div>
+  <!-- Brand, donation link and navigation controls. Page sharing is installed by JavaScript. -->
+  <header>
+    <a href="#scan" class="brand flex items-center gap-2.5 text-[21px] font-extrabold tracking-tight no-underline"><svg class="iv5-logo" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M5 17V10a5 5 0 0 1 5-5h7M31 5h7a5 5 0 0 1 5 5v7M43 31v7a5 5 0 0 1-5 5h-7M17 43h-7a5 5 0 0 1-5-5v-7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M13 33C11 17 25 12 36 12c0 15-8 23-20 23M13 38l15-16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>is it vegan<span>?</span></a>
+    <div class="rc3-header-actions">
+      <a href="https://michaelsboost.com/donate/" target="_blank" rel="noopener" aria-label="Donate">♡</a>
+      <button id="menu4" aria-label="Open navigation" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+    </div>
+  </header>
+  <!-- Active workspace, populated by the JavaScript renderer. -->
+  <main id="app"></main>
+  <!-- Persistent workspace navigation; populated by the renderer. -->
+  <nav id="nav"></nav>
+  <!-- Product assessment and navigation dialog roots. -->
+  <dialog id="detail"></dialog>
+  <dialog id="menuDialog4" aria-label="Navigation"></dialog>
+</div>
