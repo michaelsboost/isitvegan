@@ -37,7 +37,7 @@
     const status = document.createElement('div');
     status.setAttribute('role', 'status');
     status.style.cssText = 'position:fixed;bottom:calc(80px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:1000;max-width:90%;width:max-content;padding:10px 14px;border:1px solid #58715e;border-radius:12px;background:#172820;color:#e5f5e8;font:13px system-ui;text-align:center;pointer-events:none';
-    status.textContent = 'Offline · Live product and certification checks require internet.';
+    status.textContent = 'Offline · Live product, certification and recall research require internet.';
     function updateConnectivity() {
         if (navigator.onLine) status.remove();
         else if (!status.isConnected) document.body.append(status);

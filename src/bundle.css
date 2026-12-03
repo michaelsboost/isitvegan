@@ -6271,6 +6271,94 @@ body:has(dialog.ws-comparison[open],#menuDialog4[open]) {
   flex-wrap: wrap;
 }
 
-  @tailwind base;
+/* Product safety research: neutral evidence panel, independent of vegan verdict. */
+.iv-recall-panel {
+  margin-block: 0 16px;
+  min-width: 0;
+}
+.iv-recall-output {
+  font-size: .875rem;
+  overflow-wrap: anywhere;
+}
+.iv-recall-record {
+  margin-block: 8px;
+  padding: 12px;
+  border: 1px solid #40574a;
+  border-radius: 12px;
+}
+.iv-recall-record summary {
+  cursor: pointer;
+}
+.iv-recall-record dt {
+  font-weight: 700;
+  margin-top: 10px;
+}
+.iv-recall-record dd {
+  margin: 4px 0;
+  white-space: pre-wrap;
+}
+
+/* Product safety uses the native assessment menu disclosure. */
+#detail .iv-safety-entry {
+  min-width: 0;
+}
+#detail .iv-safety-entry > .r8-row {
+  width: 100%;
+}
+#detail .iv-safety-entry .iv-recall-panel {
+  margin: 8px 0 16px;
+}
+#detail .iv-safety-entry .iv-recall-panel[hidden] {
+  display: none !important;
+}
+#detail .iv-safety-entry [aria-expanded="true"] .r8-chevron {
+  transform: rotate(90deg);
+}
+
+
+/* Evidence actions: equal-width, touch-friendly buttons that adapt to the card. */
+#detail .iv-dash-evidence .iv-evidence-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+#detail .iv-dash-evidence .iv-evidence-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  min-height: 50px;
+  box-sizing: border-box;
+  margin: 0 !important;
+  padding: 12px 14px;
+  border: 1px solid #385044;
+  border-radius: 14px;
+  background: #14271e;
+  color: #c9fa83;
+  font: inherit;
+  line-height: 1.4;
+  text-align: left;
+  white-space: normal;
+}
+
+#detail .iv-dash-evidence .iv-evidence-actions button span:last-child {
+  flex: 0 0 auto;
+}
+
+#detail .iv-dash-evidence .iv-evidence-actions button:hover {
+  background: #1c3428;
+  border-color: #83b879;
+}
+
+#detail .iv-dash-evidence .iv-evidence-actions button:focus-visible {
+  outline: 2px solid #c9fa83;
+  outline-offset: 3px;
+}
+
+@tailwind base;
 @tailwind components;
 @tailwind utilities;

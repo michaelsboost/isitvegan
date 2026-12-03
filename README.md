@@ -14,7 +14,7 @@ Free, open-source vegan product intelligence.<br>
 No accounts. No subscriptions. Compassion in action.
 
 <a href="https://michaelsboost.com/isitvegan/"><img alt="Launch app" src="https://img.shields.io/badge/LAUNCH_APP-C9FA83?style=for-the-badge&amp;logo=leaflet&amp;logoColor=142310"></a>
-<a href="https://github.com/michaelsboost/isitvegan/releases"><img alt="Version 1.0.0" src="https://img.shields.io/badge/VERSION-1.0.0-237A57?style=for-the-badge"></a>
+<a href="https://github.com/michaelsboost/isitvegan/releases"><img alt="Version 1.1.0" src="https://img.shields.io/badge/VERSION-1.1.0-237A57?style=for-the-badge"></a>
 <a href="https://github.com/michaelsboost/isitvegan"><img alt="Source code" src="https://img.shields.io/badge/SOURCE_CODE-172820?style=for-the-badge&amp;logo=github&amp;logoColor=white"></a>
 <a href="https://michaelsboost.com/donate/"><img alt="Support development" src="https://img.shields.io/badge/SUPPORT_DEVELOPMENT-172820?style=for-the-badge&amp;logo=githubsponsors&amp;logoColor=C9FA83"></a>
 
@@ -96,6 +96,24 @@ Compare · Save · Share
 </div>
 
 The assessment engine runs in your browser. Ingredient-only analysis cannot establish product certification. For the complete implementation guide, open **About & privacy → How it works · Technical guide** in the app.
+
+## Product safety · New in v1.1.0
+
+Food assessments now include a discreet **Product safety** row alongside the other evidence tools. Opening it searches historical US FDA enforcement records for the selected product, using its name, brand and barcode variants.
+
+| Research result | Meaning |
+| --- | --- |
+| Records returned | Possible historical research leads; verify the product and affected lot. |
+| No records returned | No results from this query; not a guarantee of safety. |
+| Unavailable | The source could not be checked. |
+
+[Official FDA recall notices](https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts) · [openFDA enforcement API](https://open.fda.gov/apis/food/enforcement/)
+
+Historical enforcement records are not a current recall alert service. This feature does not automatically warn of current recalls, confirm batch matches or alter vegan assessments. US food coverage only; internet access is required.
+
+## Progressive Web App
+
+Install from a supported browser or add to your home screen. The service worker caches the application shell, not live evidence API responses. The build refreshes the shell cache revision automatically. Live product, certification and recall research require connectivity.
 
 ## Data sources
 
