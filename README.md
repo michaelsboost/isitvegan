@@ -10,11 +10,11 @@
 
 **Scan. Discover. Understand.**
 
-Free, open-source vegan product intelligence.<br>
+Free, open-source vegan product intelligence and customizable website embeds.<br>
 No accounts. No subscriptions. Compassion in action.
 
 <a href="https://michaelsboost.com/isitvegan/"><img alt="Launch app" src="https://img.shields.io/badge/LAUNCH_APP-C9FA83?style=for-the-badge&amp;logo=leaflet&amp;logoColor=142310"></a>
-<a href="https://github.com/michaelsboost/isitvegan/releases"><img alt="Version 1.1.0" src="https://img.shields.io/badge/VERSION-1.1.0-237A57?style=for-the-badge"></a>
+<a href="https://github.com/michaelsboost/isitvegan/releases"><img alt="Version 1.2.0" src="https://img.shields.io/badge/VERSION-1.2.0-237A57?style=for-the-badge"></a>
 <a href="https://github.com/michaelsboost/isitvegan"><img alt="Source code" src="https://img.shields.io/badge/SOURCE_CODE-172820?style=for-the-badge&amp;logo=github&amp;logoColor=white"></a>
 <a href="https://michaelsboost.com/donate/"><img alt="Support development" src="https://img.shields.io/badge/SUPPORT_DEVELOPMENT-172820?style=for-the-badge&amp;logo=githubsponsors&amp;logoColor=C9FA83"></a>
 
@@ -25,7 +25,7 @@ No accounts. No subscriptions. Compassion in action.
 <img alt="Tailwind CSS Mod" src="https://img.shields.io/badge/Tailwind_CSS-Mod-172820?style=flat-square&amp;logo=tailwindcss">
 <img alt="Alpine.js" src="https://img.shields.io/badge/Alpine.js-172820?style=flat-square&amp;logo=alpinedotjs">
 
-[Features](#discover-more-guess-less) · [How it works](#how-it-works) · [Data sources](#data-sources) · [Contribute](#contributing)
+[Features](#discover-more-guess-less) · [Embed Studio](#embed-studio) · [How it works](#how-it-works) · [Data sources](#data-sources) · [Contribute](#contributing)
 
 </div>
 
@@ -53,6 +53,54 @@ No account required. No subscription. No proprietary assessment server.
 <td valign="top"><h3>↗ Share</h3>Help others make informed choices.</td>
 </tr>
 </table>
+
+## Embed Studio
+
+### Bring compassionate choices to your website.
+
+**New in v1.2.0:** Create your own Is It Vegan? embed directly inside the app. No account, subscription, API key or additional framework is required to generate an embed.
+
+[**Open Embed Studio →**](https://michaelsboost.com/isitvegan/#page=embed)
+
+Inspired by the animated scanner on [GoVegan](https://michaelsboost.com/govegan/), Embed Studio brings portable SVG graphics and native SMIL animations to websites, blogs, advocacy resources and documentation.
+
+| Design | Default size | Ideal for |
+| :--- | :--- | :--- |
+| Button | 184 × 44 | Navigation and calls to action |
+| Badge | 156 × 26 | Documentation and compact links |
+| Icon | 48 × 48 | Toolbars and minimal interfaces |
+| Animated button | 218 × 54 | Compact, motion-led calls to action |
+| Banner | 400 × 126 | Editorial content and resource pages |
+| Animated card | 675 × 541 | The signature GoVegan scanner experience |
+| Floating launcher | 166 × 48 | Persistent website shortcuts |
+
+### Make it yours
+
+- Live preview above the customization controls.
+- GoVegan, Green, Light and Transparent presets, plus reset.
+- Custom labels, headlines, accent, background, text and border colors.
+- Adjustable width, corner radius, typography, animation duration and glow.
+- Animation, transparency, logo and scanner-action controls where applicable.
+- Same-tab or new-tab navigation, default scanner workspace and floating position.
+
+### Embed in minutes
+
+1. Open **Embed Studio** from the application menu.
+2. Choose a design and customize its appearance.
+3. Select an export format, then copy the code or download the SVG.
+4. Add the result to your website or documentation.
+
+| Format | Usage |
+| :--- | :--- |
+| HTML | Paste into an HTML-capable website; includes a self-contained SVG image or inline SVG. |
+| SVG | Download or copy the portable vector graphic. |
+| Markdown | Host the downloaded SVG alongside your document and use the generated linked image. |
+| Iframe | Embed the full Is It Vegan? application rather than just a graphic. |
+| JavaScript | Insert the generated HTML using a small script. |
+
+The graphics do not require an external animation library. Native SVG/SMIL provides the scanning motion, with reduced-motion styling. The editor is integrated into the existing application navigation and retains customization state while navigating between sections in the same session.
+
+**Compatibility:** Some CMS platforms restrict inline SVG, data URLs, scripts or iframes. A hosted SVG with a normal hyperlink is an alternative. SVG images do not inherit the host page's typography; available font choices use system font families. Iframes require appropriate camera permissions and a secure context. Upload and typing links open the ingredient workspace; file selection and camera access depend on browser permissions and user interaction. Floating positioning applies to HTML-based embeds, not standalone SVG or Markdown images.
 
 ## Evidence, not assumptions.
 
@@ -97,7 +145,7 @@ Compare · Save · Share
 
 The assessment engine runs in your browser. Ingredient-only analysis cannot establish product certification. For the complete implementation guide, open **About & privacy → How it works · Technical guide** in the app.
 
-## Product safety · New in v1.1.0
+## Product safety
 
 Food assessments now include a discreet **Product safety** row alongside the other evidence tools. Opening it searches historical US FDA enforcement records for the selected product, using its name, brand and barcode variants.
 
@@ -190,6 +238,7 @@ For the kodeWeave workflow, import the project JSON into [kodeWeave](https://mic
 | Area | Entry points to explore |
 | :--- | :--- |
 | Interface | `render()`, `resultView8()`, `discoveryIngredient()` |
+| Embed Studio | `src/embed-studio.js`, `src/embed-studio.css`; runtime `dist/embed-studio.js` |
 | Certification | `vaDirectory20()`, `vaMatch11()`, `vaConfirmed11()` |
 | Animal testing | `testingRC()` |
 | Research and ownership | `research13()`, `ownership19()` |
@@ -199,6 +248,16 @@ For the kodeWeave workflow, import the project JSON into [kodeWeave](https://mic
 The documented source includes successive function wrappers; inspect final definitions before changing behavior. An optional `data/evidence.json` registry supports schema 1 and reviewed, scoped records with HTTPS sources. It is not required for the app to run or guaranteed to be deployed.
 
 </details>
+
+### Build and preview
+
+```bash
+npm install
+npm run build
+npm run serve
+```
+
+On Android with Termux, use `bash build-termux.sh` to build in the supported private-storage workflow.
 
 ## Privacy by design
 
@@ -212,6 +271,7 @@ Contributions are welcome, whether you are learning to code or have years of exp
 - Improve API integrations, error handling, accessibility and responsive design.
 - Report incorrect assessments with product identity, current packaging and supporting evidence.
 - Test barcode, OCR, search, navigation, comparison and sharing on mobile and desktop.
+- Test all seven embed designs, export formats, animation startup and reduced-motion behavior on host websites.
 - Keep provider attribution intact and distinguish unknown evidence from negative evidence.
 
 Open an [issue](https://github.com/michaelsboost/isitvegan/issues) or submit a pull request with a focused change, explanation and relevant test cases. Avoid committing personal scan history, credentials or private information.
